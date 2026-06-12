@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevOps — Ship Fast, Break Nothing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">dev<span>/</span>ops</div>
+  <ul class="nav-links">
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#monitoring">Monitoring</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#stats">Stats</a></li>
+  </ul>
+  <div class="nav-badge">● LIVE</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-tag fade-up">Continuous Everything</div>
+    <h1 class="fade-up">
+      <span class="line1">Build.</span>
+      <span class="line2">Deploy.</span>
+      <span class="line3">Repeat.</span>
+    </h1>
+    <p class="hero-desc fade-up">
+      Automate everything from commit to production. Zero downtime deployments,
+      infrastructure as code, and observability baked in.
+    </p>
+    <div class="hero-btns fade-up">
+      <button class="btn-primary" onclick="document.getElementById('pipeline').scrollIntoView({behavior:'smooth'})">View Pipeline →</button>
+      <button class="btn-ghost" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Tools</button>
+    </div>
+  </div>
+
+  <!-- Terminal -->
+  <div class="terminal">
+    <div class="term-bar">
+      <div class="dot r"></div>
+      <div class="dot y"></div>
+      <div class="dot g"></div>
+      <div class="term-title">deploy.sh — bash</div>
+    </div>
+    <div class="term-body">
+      <div class="line"><span class="prompt">→</span><span class="cmd">git push origin main</span></div>
+      <div class="out info">Triggering CI pipeline...</div>
+      <div class="line" style="margin-top:0.5rem"><span class="prompt">→</span><span class="cmd">docker build -t app:v2.4.1 .</span></div>
+      <div class="out ok">✓ Build complete (42s)</div>
+      <div class="line" style="margin-top:0.5rem"><span class="prompt">→</span><span class="cmd">terraform apply --auto-approve</span></div>
+      <div class="out ok">✓ 3 resources added</div>
+      <div class="out ok">✓ 1 resource modified</div>
+      <div class="line" style="margin-top:0.5rem"><span class="prompt">→</span><span class="cmd">kubectl rollout status deploy/app</span></div>
+      <div class="out warn">⟳ Waiting for rollout...</div>
+      <div class="out ok">✓ Successfully rolled out</div>
+      <div class="line" style="margin-top:0.5rem"><span class="prompt">→</span><span class="cmd">echo "Deploy v2.4.1 done 🚀"</span></div>
+      <div class="out ok">Deploy v2.4.1 done 🚀</div>
+      <div class="line" style="margin-top:0.5rem">
+        <span class="prompt">→</span>
+        <span class="cmd"><span class="cursor-blink"></span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="pipeline" id="pipeline">
+  <div class="section-label">CI/CD Workflow</div>
+  <h2 class="section-title">The DevOps Loop</h2>
+
+  <div class="pipeline-track">
+    <div class="pipe-step">
+      <div class="step-num">01</div>
+      <span class="step-icon">💻</span>
+      <div class="step-name">Code</div>
+      <div class="step-sub">Push to Git<br>Code review</div>
+      <div class="step-status"><div class="dot-sm green"></div><span style="color:var(--green)">Merged</span></div>
+    </div>
+    <div class="pipe-step">
+      <div class="step-num">02</div>
+      <span class="step-icon">🔨</span>
+      <div class="step-name">Build</div>
+      <div class="step-sub">Compile<br>Docker image</div>
+      <div class="step-status"><div class="dot-sm green"></div><span style="color:var(--green)">Passed</span></div>
+    </div>
+    <div class="pipe-step">
+      <div class="step-num">03</div>
+      <span class="step-icon">🧪</span>
+      <div class="step-name">Test</div>
+      <div class="step-sub">Unit, Integration<br>Security scan</div>
+      <div class="step-status"><div class="dot-sm cyan"></div><span style="color:var(--accent)">Running</span></div>
+    </div>
+    <div class="pipe-step">
+      <div class="step-num">04</div>
+      <span class="step-icon">📦</span>
+      <div class="step-name">Release</div>
+      <div class="step-sub">Tag &amp; push<br>Artifact store</div>
+      <div class="step-status"><div class="dot-sm orange"></div><span style="color:var(--orange)">Pending</span></div>
+    </div>
+    <div class="pipe-step">
+      <div class="step-num">05</div>
+      <span class="step-icon">🚀</span>
+      <div class="step-name">Deploy</div>
+      <div class="step-sub">Kubernetes<br>Blue/Green</div>
+      <div class="step-status"><div class="dot-sm orange"></div><span style="color:var(--orange)">Pending</span></div>
+    </div>
+    <div class="pipe-step">
+      <div class="step-num">06</div>
+      <span class="step-icon">📊</span>
+      <div class="step-name">Monitor</div>
+      <div class="step-sub">Prometheus<br>Grafana alerts</div>
+      <div class="step-status"><div class="dot-sm green"></div><span style="color:var(--green)">Watching</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats" id="monitoring">
+  <div class="stat">
+    <div class="stat-num">99.9<small style="font-size:2rem">%</small></div>
+    <div class="stat-label">Uptime SLA</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num green">4.2<small style="font-size:2rem">s</small></div>
+    <div class="stat-label">Avg Deploy Time</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num orange">30+</div>
+    <div class="stat-label">Deploys / Day</div>
+  </div>
+  <div class="stat" id="stats">
+    <div class="stat-num white">0</div>
+    <div class="stat-label">Incidents This Month</div>
+  </div>
+</div>
+
+<!-- TOOLS -->
+<section class="tools" id="tools">
+  <div class="section-label">Stack</div>
+  <h2 class="section-title">Tools We Trust</h2>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">🐳</div>
+      <div class="tool-name">Docker</div>
+      <div class="tool-cat">Containerization</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">☸️</div>
+      <div class="tool-name">Kubernetes</div>
+      <div class="tool-cat">Orchestration</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🔧</div>
+      <div class="tool-name">Terraform</div>
+      <div class="tool-cat">Infra as Code</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">⚙️</div>
+      <div class="tool-name">Jenkins</div>
+      <div class="tool-cat">CI/CD</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📈</div>
+      <div class="tool-name">Prometheus</div>
+      <div class="tool-cat">Monitoring</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📊</div>
+      <div class="tool-name">Grafana</div>
+      <div class="tool-cat">Observability</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🅰️</div>
+      <div class="tool-name">Ansible</div>
+      <div class="tool-cat">Automation</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">☁️</div>
+      <div class="tool-name">AWS / GCP</div>
+      <div class="tool-cat">Cloud</div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band">
+  <div class="quote-mark">"</div>
+  <div class="quote-text">
+    DevOps is not a tool, not a team — it's a
+    <span>culture of shipping with confidence</span>,
+    measuring everything, and never stopping to improve.
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">dev/ops</div>
+  <div class="footer-links">
+    <span>GitHub</span>
+    <span>Confluence</span>
+    <span>Status Page</span>
+    <span>Runbooks</span>
+  </div>
+  <div class="footer-meta">Built with ☕ &amp; YAML · v2.4.1</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top  = e.clientY - 6 + 'px';
+  });
+
+  // Stat fade-in on scroll
+  const statNums = document.querySelectorAll('.stat-num');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity   = '0';
+        e.target.style.transform = 'translateY(10px)';
+        setTimeout(() => {
+          e.target.style.transition = 'opacity 0.5s, transform 0.5s';
+          e.target.style.opacity    = '1';
+          e.target.style.transform  = 'translateY(0)';
+        }, 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  statNums.forEach(n => observer.observe(n));
+</script>
+
+</body>
+</html>
